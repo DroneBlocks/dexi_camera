@@ -1,0 +1,30 @@
+# MediaMTX owns the CM4 CSI camera (IMX219). "cam": hardware H.264 for browsers (WebRTC :8889)
+# and QGroundControl (RTSP :8554). "cam_vision": 10 fps MJPEG for mediamtx_bridge.py -> AprilTag/YOLO.
+# Sensor mode 1640:1232 keeps the full field of view that picam_2.1_csi.yaml was calibrated with.
+logLevel: warn
+api: no
+rtmp: no
+hls: no
+srt: no
+rtsp: yes
+rtspAddress: :8554
+rtspTransports: [tcp]
+webrtc: yes
+webrtcAddress: :8889
+webrtcLocalUDPAddress: :8189
+paths:
+  cam:
+    source: rpiCamera
+    rpiCameraWidth: 640
+    rpiCameraHeight: 480
+    rpiCameraFPS: 30
+    rpiCameraMode: "1640:1232"
+    rpiCameraBitrate: 1500000
+    rpiCameraIDRPeriod: 30
+  cam_vision:
+    source: rpiCamera
+    rpiCameraSecondary: true
+    rpiCameraWidth: 640
+    rpiCameraHeight: 480
+    rpiCameraFPS: 10
+    rpiCameraMJPEGQuality: 60
