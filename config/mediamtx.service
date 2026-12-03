@@ -1,0 +1,12 @@
+[Unit]
+Description=MediaMTX camera server (H.264 to viewers, MJPEG to ROS via mediamtx_bridge)
+After=network.target
+
+[Service]
+ExecStartPre=/usr/bin/python3 /home/dexi/dexi_ws/install/dexi_camera/lib/dexi_camera/mediamtx_config.py /etc/mediamtx/mediamtx.yml
+ExecStart=/usr/local/bin/mediamtx /etc/mediamtx/mediamtx.yml
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
