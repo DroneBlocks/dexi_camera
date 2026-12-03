@@ -25,7 +25,11 @@ class MediaMtxBridge(Node):
         info_file = self.declare_parameter('camera_info_file', '').value
         image_topic = self.declare_parameter('image_topic', '/cam0/image_raw/compressed').value
         info_topic = self.declare_parameter('info_topic', '/cam0/camera_info').value
-        self.info = self._load_info(info_file) if info_file else None
+        width = self.declare_parameter('width', 640).value
+        height = self.declare_parameter('height', 480).value
+        # Like camera_ros: with no calibration file, publish an uncalibrated CameraInfo so
+        # CameraSubscriber consumers (apriltag_ros) still receive frames.
+        self.info = self._load_info(info_file) if info_file else CameraInfo(width=width, height=height)
         self.pub_img = self.create_publisher(CompressedImage, image_topic, 1)
         self.pub_info = self.create_publisher(CameraInfo, info_topic, 1)
         self.frames = 0
@@ -79,9 +83,8 @@ class MediaMtxBridge(Node):
         img.format = 'jpeg'
         img.data = jpeg
         self.pub_img.publish(img)
-        if self.info is not None:
-            self.info.header.stamp, self.info.header.frame_id = stamp, self.frame_id
-            self.pub_info.publish(self.info)
+        self.info.header.stamp, self.info.header.frame_id = stamp, self.frame_id
+        self.pub_info.publish(self.info)
         self.frames += 1
 
     def _report(self):
