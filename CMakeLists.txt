@@ -77,6 +77,7 @@ install(PROGRAMS
   src/video_recorder_node.py
   src/mediamtx_bridge.py
   src/mediamtx_config.py
+  src/camera_detect.py
   DESTINATION lib/${PROJECT_NAME}
 )
 
