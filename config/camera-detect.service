@@ -1,0 +1,13 @@
+[Unit]
+Description=Match the camera overlays in config.txt to the CSI sensors plugged in
+After=systemd-modules-load.service local-fs.target
+Before=mediamtx.service dexi.service
+
+[Service]
+Type=oneshot
+ExecStartPre=/sbin/modprobe i2c-dev
+ExecStart=/usr/bin/python3 /home/dexi/dexi_ws/install/dexi_camera/lib/dexi_camera/camera_detect.py
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target
