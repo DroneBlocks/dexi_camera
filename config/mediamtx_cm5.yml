@@ -1,0 +1,41 @@
+# MediaMTX owns the CM5 CSI cameras. CM5 has no hardware H.264 encoder, so "cam" is software H.264.
+# cam0 port: Innomaker OV9281 (mono, 640x400 like dexi_bringup_cm5). "cam_vision": 10 fps MJPEG for
+# mediamtx_bridge.py -> AprilTag/YOLO.
+logLevel: warn
+api: no
+rtmp: no
+hls: no
+srt: no
+rtsp: yes
+rtspAddress: :8554
+rtspTransports: [tcp]
+webrtc: yes
+webrtcAddress: :8889
+webrtcLocalUDPAddress: :8189
+paths:
+  cam:
+    source: rpiCamera
+    rpiCameraCamID: 0
+    rpiCameraWidth: 640
+    rpiCameraHeight: 400
+    rpiCameraFPS: 30
+    rpiCameraBitrate: 1000000
+    rpiCameraIDRPeriod: 30
+  cam_vision:
+    source: rpiCamera
+    rpiCameraCamID: 0
+    rpiCameraSecondary: true
+    rpiCameraWidth: 640
+    rpiCameraHeight: 400
+    rpiCameraFPS: 10
+    rpiCameraMJPEGQuality: 60
+  # cam1 port: Pi Cam 3 (IMX708). Enable once it probes; 768x432 from the full 2304:1296 mode
+  # to match picam_3_arducam_768x432.yaml.
+  # cam1:
+  #   source: rpiCamera
+  #   rpiCameraCamID: 1
+  #   rpiCameraWidth: 768
+  #   rpiCameraHeight: 432
+  #   rpiCameraMode: "2304:1296"
+  #   rpiCameraFPS: 30
+  #   rpiCameraBitrate: 1500000
